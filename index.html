@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="NEXUS AI – Tu inteligencia empresarial, siempre disponible.">
+  <title>NEXUS AI | Asistente virtual empresarial</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 e iconos -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Estilos propios -->
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+
+    <!-- ============ A. BARRA LATERAL ============ -->
+    <aside class="sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="sidebarMenu" aria-label="Navegación principal">
+      <div class="sidebar__inner">
+
+        <div class="sidebar__brand">
+          <span class="brand-logo"><i class="bi bi-diagram-3-fill"></i></span>
+          <div>
+            <p class="brand-name mb-0">NEXUS AI</p>
+            <p class="brand-tag mb-0">Plataforma empresarial</p>
+          </div>
+          <button type="button" class="btn-close btn-close-white ms-auto d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebarMenu" aria-label="Cerrar menú"></button>
+        </div>
+
+        <button type="button" class="btn btn-new-chat w-100" data-action="new-chat">
+          <i class="bi bi-plus-lg"></i> Nuevo chat
+        </button>
+
+        <nav aria-label="Secciones">
+          <ul class="nav-list list-unstyled mb-0">
+            <li><a class="nav-item-link" href="#" data-nav="home"><i class="bi bi-house-door"></i> Inicio</a></li>
+            <li><a class="nav-item-link is-active" href="#" data-nav="chat" aria-current="page"><i class="bi bi-chat-dots"></i> Asistente virtual</a></li>
+            <li><a class="nav-item-link" href="#" data-nav="history"><i class="bi bi-clock-history"></i> Historial</a></li>
+            <li><a class="nav-item-link" href="#" data-nav="faq"><i class="bi bi-question-circle"></i> Preguntas frecuentes</a></li>
+            <li><a class="nav-item-link" href="#" data-nav="services"><i class="bi bi-briefcase"></i> Servicios empresariales</a></li>
+            <li><a class="nav-item-link" href="#" data-nav="help"><i class="bi bi-life-preserver"></i> Centro de ayuda</a></li>
+          </ul>
+        </nav>
+
+        <section class="recent" aria-labelledby="recentTitle">
+          <h2 class="recent__title" id="recentTitle">Conversaciones recientes</h2>
+          <ul class="list-unstyled mb-0">
+            <li><a data-nav="chat" class="recent__item is-active" href="#"><i class="bi bi-chat-left-text"></i> Información de servicios</a></li>
+            <li><a data-nav="chat" class="recent__item" href="#"><i class="bi bi-chat-left-text"></i> Consulta comercial</a></li>
+            <li><a data-nav="chat" class="recent__item" href="#"><i class="bi bi-chat-left-text"></i> Soporte técnico</a></li>
+            <li><a data-nav="chat" class="recent__item" href="#"><i class="bi bi-chat-left-text"></i> Información empresarial</a></li>
+          </ul>
+        </section>
+
+        <div class="sidebar__bottom">
+          <div class="plan-card">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <span class="plan-card__name"><i class="bi bi-stars"></i> Plan Business</span>
+              <span class="plan-card__badge">Activo</span>
+            </div>
+            <p class="plan-card__text mb-2">68 % de tus consultas mensuales utilizadas.</p>
+            <div class="progress plan-card__progress" role="progressbar" aria-label="Consultas utilizadas" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-bar plan-card__bar"></div>
+            </div>
+          </div>
+
+          <div class="user-profile">
+            <span class="avatar avatar--user">LM</span>
+            <div class="user-profile__info">
+              <p class="user-profile__name mb-0">Laura Martínez</p>
+              <p class="user-profile__role mb-0">Cuenta empresarial</p>
+            </div>
+            <button type="button" class="icon-btn icon-btn--dark ms-auto" data-nav="help" aria-label="Ajustes y ayuda"><i class="bi bi-gear"></i></button>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- ============ B. ÁREA PRINCIPAL ============ -->
+    <main class="chat">
+
+      <!-- Encabezado del chat -->
+      <header class="chat__header">
+        <button class="icon-btn d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarMenu" aria-controls="sidebarMenu" aria-label="Abrir menú">
+          <i class="bi bi-list"></i>
+        </button>
+        <span class="avatar avatar--bot"><i class="bi bi-diagram-3-fill"></i></span>
+        <div class="chat__header-info">
+          <h1 class="chat__title mb-0">Nexus AI</h1>
+          <p class="chat__subtitle mb-0">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="status-text">En línea</span>
+            <span class="d-none d-sm-inline">· Asistente virtual empresarial</span>
+          </p>
+        </div>
+        <div class="chat__header-actions ms-auto">
+          <button type="button" class="icon-btn" data-bs-toggle="modal" data-bs-target="#infoModal" aria-label="Información"><i class="bi bi-info-circle"></i></button>
+          <div class="dropdown">
+            <button type="button" class="icon-btn" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Más opciones"><i class="bi bi-three-dots-vertical"></i></button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><button type="button" class="dropdown-item" data-action="new-chat"><i class="bi bi-plus-lg"></i> Nuevo chat</button></li>
+              <li><button type="button" class="dropdown-item" data-action="new-chat"><i class="bi bi-trash"></i> Borrar conversación</button></li>
+              <li><button type="button" class="dropdown-item" data-nav="help"><i class="bi bi-life-preserver"></i> Centro de ayuda</button></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+
+      <!-- Contenido desplazable -->
+      <div class="chat__body" data-view="chat">
+        <div class="chat__column">
+
+          <!-- Bienvenida -->
+          <section class="welcome" id="welcome" aria-labelledby="welcomeTitle">
+            <span class="welcome__logo"><i class="bi bi-diagram-3-fill"></i></span>
+            <h2 class="welcome__title" id="welcomeTitle">¡Hola! Soy Nexus AI</h2>
+            <p class="welcome__text">Tu asistente inteligente para resolver consultas y encontrar soluciones empresariales.</p>
+
+            <div class="row g-3 welcome__cards">
+              <div class="col-12 col-sm-6">
+                <a href="#" class="suggestion-card" data-prompt="Quiero información empresarial: misión y servicios">
+                  <span class="suggestion-card__icon suggestion-card__icon--blue"><i class="bi bi-building"></i></span>
+                  <span>
+                    <span class="suggestion-card__title">Información empresarial</span>
+                    <span class="suggestion-card__text">Conoce nuestra empresa, misión y servicios.</span>
+                  </span>
+                </a>
+              </div>
+              <div class="col-12 col-sm-6">
+                <a href="#" class="suggestion-card" data-prompt="Quiero conocer los productos y servicios">
+                  <span class="suggestion-card__icon suggestion-card__icon--violet"><i class="bi bi-box-seam"></i></span>
+                  <span>
+                    <span class="suggestion-card__title">Productos y servicios</span>
+                    <span class="suggestion-card__text">Descubre nuestro catálogo y soluciones.</span>
+                  </span>
+                </a>
+              </div>
+              <div class="col-12 col-sm-6">
+                <a href="#" class="suggestion-card" data-prompt="Necesito atención al cliente">
+                  <span class="suggestion-card__icon suggestion-card__icon--blue"><i class="bi bi-headset"></i></span>
+                  <span>
+                    <span class="suggestion-card__title">Atención al cliente</span>
+                    <span class="suggestion-card__text">Encuentra ayuda para resolver tus consultas.</span>
+                  </span>
+                </a>
+              </div>
+              <div class="col-12 col-sm-6">
+                <a href="#" class="suggestion-card" data-prompt="Necesito asesoría comercial">
+                  <span class="suggestion-card__icon suggestion-card__icon--violet"><i class="bi bi-graph-up-arrow"></i></span>
+                  <span>
+                    <span class="suggestion-card__title">Asesoría comercial</span>
+                    <span class="suggestion-card__text">Recibe orientación sobre nuestros servicios.</span>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <!-- Conversación de ejemplo -->
+          <section class="conversation" id="conversation" aria-label="Conversación">
+            <p class="conversation__divider"><span>Hoy</span></p>
+
+            <!-- Mensaje del usuario -->
+            <article class="message message--user">
+              <div class="message__content">
+                <div class="message__bubble">Hola, quisiera conocer los servicios que ofrece la empresa.</div>
+                <time class="message__time" datetime="2026-11-19T09:41">09:41 a. m.</time>
+              </div>
+              <span class="avatar avatar--user">LM</span>
+            </article>
+
+            <!-- Respuesta del asistente -->
+            <article class="message message--bot">
+              <span class="avatar avatar--bot"><i class="bi bi-diagram-3-fill"></i></span>
+              <div class="message__content">
+                <div class="message__bubble">
+                  <p>¡Hola! Bienvenido a Nexus AI. Con mucho gusto te ayudaré.</p>
+                  <p>Nuestra empresa cuenta con diferentes soluciones diseñadas para satisfacer las necesidades de nuestros clientes.</p>
+                  <p class="mb-0">¿Sobre cuál de estos servicios deseas recibir información?</p>
+                </div>
+                <div class="message__options" role="group" aria-label="Opciones de respuesta">
+                  <button type="button" class="btn option-btn" data-prompt="Servicios tecnológicos"><i class="bi bi-cpu"></i> Servicios tecnológicos</button>
+                  <button type="button" class="btn option-btn" data-prompt="Consultoría empresarial"><i class="bi bi-bar-chart-line"></i> Consultoría empresarial</button>
+                  <button type="button" class="btn option-btn" data-prompt="Atención personalizada"><i class="bi bi-person-check"></i> Atención personalizada</button>
+                </div>
+                <div class="message__meta">
+                  <time class="message__time" datetime="2026-11-19T09:41">09:41 a. m.</time>
+                  <div class="message__actions">
+                    <button type="button" class="icon-btn icon-btn--sm" data-action="copy" aria-label="Copiar respuesta"><i class="bi bi-clipboard"></i></button>
+                    <button type="button" class="icon-btn icon-btn--sm" data-action="like" aria-label="Respuesta útil"><i class="bi bi-hand-thumbs-up"></i></button>
+                    <button type="button" class="icon-btn icon-btn--sm" data-action="dislike" aria-label="Respuesta no útil"><i class="bi bi-hand-thumbs-down"></i></button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Indicador de escritura -->
+            <article class="message message--bot" data-typing>
+              <span class="avatar avatar--bot"><i class="bi bi-diagram-3-fill"></i></span>
+              <div class="message__content">
+                <div class="message__bubble typing" role="status" aria-label="Nexus AI está escribiendo">
+                  <span class="typing__dot"></span><span class="typing__dot"></span><span class="typing__dot"></span>
+                </div>
+              </div>
+            </article>
+          </section>
+
+        </div>
+      </div>
+
+      <!-- ============ VISTA: INICIO ============ -->
+      <div class="chat__body" data-view="home" hidden>
+        <div class="page">
+          <h2 class="page__title">Hola, Laura</h2>
+          <p class="page__lead">Este es el resumen de tu actividad con Nexus AI.</p>
+          <div class="row g-3 mb-4">
+            <div class="col-12 col-md-4"><div class="stat-card"><span class="stat-card__value">128</span><span class="stat-card__label">Consultas este mes</span></div></div>
+            <div class="col-12 col-md-4"><div class="stat-card"><span class="stat-card__value">94 %</span><span class="stat-card__label">Consultas resueltas</span></div></div>
+            <div class="col-12 col-md-4"><div class="stat-card"><span class="stat-card__value">2 min</span><span class="stat-card__label">Tiempo medio de respuesta</span></div></div>
+          </div>
+          <h3 class="page__subtitle">Accesos rápidos</h3>
+          <div class="row g-3">
+            <div class="col-12 col-sm-6"><a href="#" class="suggestion-card" data-nav="chat"><span class="suggestion-card__icon suggestion-card__icon--blue"><i class="bi bi-chat-dots"></i></span><span><span class="suggestion-card__title">Hablar con el asistente</span><span class="suggestion-card__text">Haz una consulta ahora mismo.</span></span></a></div>
+            <div class="col-12 col-sm-6"><a href="#" class="suggestion-card" data-nav="history"><span class="suggestion-card__icon suggestion-card__icon--violet"><i class="bi bi-clock-history"></i></span><span><span class="suggestion-card__title">Ver historial</span><span class="suggestion-card__text">Retoma tus conversaciones anteriores.</span></span></a></div>
+            <div class="col-12 col-sm-6"><a href="#" class="suggestion-card" data-nav="services"><span class="suggestion-card__icon suggestion-card__icon--blue"><i class="bi bi-briefcase"></i></span><span><span class="suggestion-card__title">Servicios empresariales</span><span class="suggestion-card__text">Explora las soluciones disponibles.</span></span></a></div>
+            <div class="col-12 col-sm-6"><a href="#" class="suggestion-card" data-nav="faq"><span class="suggestion-card__icon suggestion-card__icon--violet"><i class="bi bi-question-circle"></i></span><span><span class="suggestion-card__title">Preguntas frecuentes</span><span class="suggestion-card__text">Respuestas rápidas a dudas comunes.</span></span></a></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ VISTA: HISTORIAL ============ -->
+      <div class="chat__body" data-view="history" hidden>
+        <div class="page">
+          <h2 class="page__title">Historial</h2>
+          <p class="page__lead">Abre una conversación para retomarla.</p>
+          <div class="search-box mb-3">
+            <i class="bi bi-search"></i>
+            <label for="historyFilter" class="visually-hidden">Buscar en el historial</label>
+            <input id="historyFilter" type="search" class="search-box__input" placeholder="Buscar conversaciones...">
+          </div>
+          <ul class="history-list list-unstyled" id="historyList">
+            <li class="history-item"><button type="button" class="history-item__main" data-prompt="Información de servicios"><i class="bi bi-chat-left-text"></i><span><span class="history-item__title">Información de servicios</span><span class="history-item__date">Hoy · 09:41 a. m.</span></span></button><button type="button" class="icon-btn icon-btn--sm" data-action="delete-history" aria-label="Eliminar conversación"><i class="bi bi-trash"></i></button></li>
+            <li class="history-item"><button type="button" class="history-item__main" data-prompt="Consulta comercial"><i class="bi bi-chat-left-text"></i><span><span class="history-item__title">Consulta comercial</span><span class="history-item__date">Ayer · 04:15 p. m.</span></span></button><button type="button" class="icon-btn icon-btn--sm" data-action="delete-history" aria-label="Eliminar conversación"><i class="bi bi-trash"></i></button></li>
+            <li class="history-item"><button type="button" class="history-item__main" data-prompt="Soporte técnico"><i class="bi bi-chat-left-text"></i><span><span class="history-item__title">Soporte técnico</span><span class="history-item__date">Ayer · 10:02 a. m.</span></span></button><button type="button" class="icon-btn icon-btn--sm" data-action="delete-history" aria-label="Eliminar conversación"><i class="bi bi-trash"></i></button></li>
+            <li class="history-item"><button type="button" class="history-item__main" data-prompt="Información empresarial"><i class="bi bi-chat-left-text"></i><span><span class="history-item__title">Información empresarial</span><span class="history-item__date">Hace 3 días</span></span></button><button type="button" class="icon-btn icon-btn--sm" data-action="delete-history" aria-label="Eliminar conversación"><i class="bi bi-trash"></i></button></li>
+          </ul>
+          <p class="page__empty" id="historyEmpty" hidden>No hay conversaciones que coincidan.</p>
+        </div>
+      </div>
+
+      <!-- ============ VISTA: PREGUNTAS FRECUENTES ============ -->
+      <div class="chat__body" data-view="faq" hidden>
+        <div class="page">
+          <h2 class="page__title">Preguntas frecuentes</h2>
+          <p class="page__lead">Respuestas rápidas sobre Nexus AI.</p>
+          <div class="accordion faq" id="faqAccordion">
+            <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">¿Qué puede hacer Nexus AI?</button></h3><div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion"><div class="accordion-body">Responde dudas sobre la empresa, sus productos y servicios, y te orienta hacia el área indicada.</div></div></div>
+            <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">¿Cuál es el horario de atención?</button></h3><div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">El asistente está disponible las 24 horas. Los asesores humanos atienden de lunes a viernes, de 8:00 a. m. a 6:00 p. m.</div></div></div>
+            <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">¿Cómo solicito una cotización?</button></h3><div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Abre el asistente, elige "Asesoría comercial" y describe lo que necesitas. Un asesor te contactará.</div></div></div>
+            <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">¿Puedo adjuntar archivos?</button></h3><div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Sí. Usa el botón del clip en el campo de escritura para adjuntar documentos o imágenes.</div></div></div>
+            <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false" aria-controls="faq5">¿Mi información está segura?</button></h3><div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Las conversaciones se tratan de forma confidencial. Aun así, evita compartir contraseñas o datos bancarios.</div></div></div>
+          </div>
+          <div class="page__cta">
+            <p class="mb-2">¿No encontraste tu respuesta?</p>
+            <button type="button" class="btn option-btn" data-prompt="Tengo una pregunta que no está en las preguntas frecuentes"><i class="bi bi-chat-dots"></i> Preguntar a Nexus AI</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ VISTA: SERVICIOS EMPRESARIALES ============ -->
+      <div class="chat__body" data-view="services" hidden>
+        <div class="page">
+          <h2 class="page__title">Servicios empresariales</h2>
+          <p class="page__lead">Elige un servicio y consulta los detalles con el asistente.</p>
+          <div class="row g-3">
+            <div class="col-12 col-md-6 col-xl-4"><article class="service-card"><span class="suggestion-card__icon suggestion-card__icon--blue"><i class="bi bi-cpu"></i></span><h3 class="service-card__title">Servicios tecnológicos</h3><p class="service-card__text">Desarrollo, integración y soporte de soluciones digitales.</p><button type="button" class="btn option-btn" data-prompt="Quiero información sobre servicios tecnológicos">Consultar</button></article></div>
+            <div class="col-12 col-md-6 col-xl-4"><article class="service-card"><span class="suggestion-card__icon suggestion-card__icon--violet"><i class="bi bi-bar-chart-line"></i></span><h3 class="service-card__title">Consultoría empresarial</h3><p class="service-card__text">Estrategia y mejora de procesos para tu organización.</p><button type="button" class="btn option-btn" data-prompt="Quiero información sobre consultoría empresarial">Consultar</button></article></div>
+            <div class="col-12 col-md-6 col-xl-4"><article class="service-card"><span class="suggestion-card__icon suggestion-card__icon--blue"><i class="bi bi-person-check"></i></span><h3 class="service-card__title">Atención personalizada</h3><p class="service-card__text">Un asesor dedicado para acompañar tu cuenta.</p><button type="button" class="btn option-btn" data-prompt="Quiero atención personalizada">Consultar</button></article></div>
+            <div class="col-12 col-md-6 col-xl-4"><article class="service-card"><span class="suggestion-card__icon suggestion-card__icon--violet"><i class="bi bi-shield-check"></i></span><h3 class="service-card__title">Seguridad de la información</h3><p class="service-card__text">Auditorías y buenas prácticas para proteger tus datos.</p><button type="button" class="btn option-btn" data-prompt="Quiero información sobre seguridad de la información">Consultar</button></article></div>
+            <div class="col-12 col-md-6 col-xl-4"><article class="service-card"><span class="suggestion-card__icon suggestion-card__icon--blue"><i class="bi bi-graph-up-arrow"></i></span><h3 class="service-card__title">Analítica de datos</h3><p class="service-card__text">Tableros e indicadores para decidir con datos.</p><button type="button" class="btn option-btn" data-prompt="Quiero información sobre analítica de datos">Consultar</button></article></div>
+            <div class="col-12 col-md-6 col-xl-4"><article class="service-card"><span class="suggestion-card__icon suggestion-card__icon--violet"><i class="bi bi-mortarboard"></i></span><h3 class="service-card__title">Capacitación</h3><p class="service-card__text">Formación para equipos en herramientas y procesos.</p><button type="button" class="btn option-btn" data-prompt="Quiero información sobre capacitación">Consultar</button></article></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ VISTA: CENTRO DE AYUDA ============ -->
+      <div class="chat__body" data-view="help" hidden>
+        <div class="page">
+          <h2 class="page__title">Centro de ayuda</h2>
+          <p class="page__lead">Encuentra guías o escribe al equipo de soporte.</p>
+          <div class="row g-3 mb-4">
+            <div class="col-12 col-md-4"><a href="#" class="suggestion-card" data-nav="faq"><span class="suggestion-card__icon suggestion-card__icon--blue"><i class="bi bi-question-circle"></i></span><span><span class="suggestion-card__title">Preguntas frecuentes</span><span class="suggestion-card__text">Dudas comunes resueltas.</span></span></a></div>
+            <div class="col-12 col-md-4"><a href="#" class="suggestion-card" data-prompt="Necesito ayuda con soporte técnico"><span class="suggestion-card__icon suggestion-card__icon--violet"><i class="bi bi-headset"></i></span><span><span class="suggestion-card__title">Chat de soporte</span><span class="suggestion-card__text">Habla con el asistente.</span></span></a></div>
+            <div class="col-12 col-md-4"><a href="#" class="suggestion-card" data-nav="services"><span class="suggestion-card__icon suggestion-card__icon--blue"><i class="bi bi-briefcase"></i></span><span><span class="suggestion-card__title">Servicios</span><span class="suggestion-card__text">Conoce el catálogo.</span></span></a></div>
+          </div>
+          <h3 class="page__subtitle">Contactar a soporte</h3>
+          <form class="help-form" id="helpForm">
+            <label for="helpSubject" class="form-label">Asunto</label>
+            <input id="helpSubject" class="form-control mb-3" type="text" required placeholder="¿En qué podemos ayudarte?">
+            <label for="helpMessage" class="form-label">Mensaje</label>
+            <textarea id="helpMessage" class="form-control mb-3" rows="4" required placeholder="Describe tu consulta..."></textarea>
+            <button type="submit" class="btn btn-new-chat"><i class="bi bi-send"></i> Enviar solicitud</button>
+            <p class="help-form__ok" id="helpOk" role="status" hidden><i class="bi bi-check-circle-fill"></i> Solicitud enviada. Te responderemos pronto.</p>
+          </form>
+        </div>
+      </div>
+
+      <!-- ============ C. ÁREA DE ESCRITURA ============ -->
+      <footer class="composer" id="composer">
+        <div class="chat__column">
+          <div class="suggested-questions" aria-label="Preguntas sugeridas">
+            <button type="button" class="btn chip-btn" data-prompt="¿Cuáles son sus horarios?">¿Cuáles son sus horarios?</button>
+            <button type="button" class="btn chip-btn" data-prompt="Quiero solicitar una cotización">Solicitar una cotización</button>
+            <button type="button" class="btn chip-btn d-none d-sm-inline-block" data-prompt="Quiero hablar con un asesor">Hablar con un asesor</button>
+          </div>
+
+          <p class="attachment" id="attachment" hidden><i class="bi bi-file-earmark"></i> <span id="attachmentName"></span> <button type="button" class="icon-btn icon-btn--sm" data-action="remove-file" aria-label="Quitar archivo"><i class="bi bi-x-lg"></i></button></p>
+          <div class="composer__box">
+            <label for="messageInput" class="visually-hidden">Escribe tu consulta</label>
+            <textarea id="messageInput" class="composer__input" rows="1" placeholder="Escribe tu consulta aquí..."></textarea>
+            <div class="composer__toolbar">
+              <input type="file" id="fileInput" class="d-none">
+              <div class="d-flex align-items-center gap-1">
+                <button type="button" class="icon-btn" data-action="attach" aria-label="Adjuntar archivo"><i class="bi bi-paperclip"></i></button>
+                <button type="button" class="icon-btn d-none d-sm-inline-flex" data-action="image" aria-label="Insertar imagen"><i class="bi bi-image"></i></button>
+                <button type="button" class="icon-btn" data-action="mic" aria-label="Dictar por voz"><i class="bi bi-mic"></i></button>
+                <button type="button" class="icon-btn d-none d-sm-inline-flex" data-nav="help" aria-label="Centro de ayuda"><i class="bi bi-question-circle"></i></button>
+              </div>
+              <button type="button" class="btn btn-send" data-action="send" aria-label="Enviar mensaje"><i class="bi bi-send-fill"></i></button>
+            </div>
+          </div>
+          <p class="composer__note">Nexus AI puede cometer errores. Verifica la información importante.</p>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Modal de información -->
+  <div class="modal fade" id="infoModal" tabindex="-1" aria-labelledby="infoModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header"><h2 class="modal-title fs-5" id="infoModalTitle">Acerca de Nexus AI</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+        <div class="modal-body">Nexus AI es el asistente virtual empresarial que te ayuda a resolver dudas, conocer servicios y recibir orientación. Esta versión es una demostración visual.</div>
+        <div class="modal-footer"><button type="button" class="btn option-btn" data-bs-dismiss="modal" data-nav="help">Ir al centro de ayuda</button></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
