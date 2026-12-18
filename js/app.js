@@ -1,5 +1,5 @@
 /* ==========================================================
-   NEXUS AI – Interacciones visuales (sin backend ni IA real)
+   NEXUS AI – Interfaz y conexión segura con OpenRouter
    ========================================================== */
 (() => {
   'use strict';
@@ -15,12 +15,38 @@
   const input = $('#messageInput');
   const fileInput = $('#fileInput');
   const attachment = $('#attachment');
+  const connectionStatus = $('#connectionStatus');
+  const connectionLabel = $('#connectionLabel');
   let currentView = 'chat';
+  let backend = { configured: false, model: 'openai/gpt-4o-mini' };
+  let chatHistory = [];
 
   /* ---------- Utilidades ---------- */
   const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const now = () => new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' });
   const scrollDown = () => { chatView.scrollTop = chatView.scrollHeight; };
+  const redactSensitiveData = (text) => text
+    .replace(/\b\d{7,12}\b/g, '[dato personal oculto]')
+    .replace(/[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}/g, '[correo oculto]')
+    .replace(/(?:\+?57\s*)?\b3\d{9}\b/g, '[teléfono oculto]');
+
+  async function detectBackend() {
+    try {
+      const response = await fetch('api/chat', { headers: { Accept: 'application/json' } });
+      if (!response.ok) throw new Error('backend unavailable');
+      backend = await response.json();
+      if (backend.configured) {
+        connectionStatus.textContent = 'OpenRouter conectado';
+        connectionLabel.textContent = `· ${backend.model}`;
+      } else {
+        connectionStatus.textContent = 'Modo demostración';
+        connectionLabel.textContent = '· Falta configurar OpenRouter';
+      }
+    } catch (error) {
+      connectionStatus.textContent = 'Modo demostración';
+      connectionLabel.textContent = '· Ejecuta el despliegue para conectar IA';
+    }
+  }
 
   /* ---------- Navegación entre secciones ---------- */
   function showView(name) {
@@ -57,14 +83,17 @@
       </div>
     </article>`;
 
-  const botHtml = (paragraphs, options = []) => `
+  const botHtml = (paragraphs, options = [], source = 'Demostración local') => `
     <article class="message message--bot">
       <span class="avatar avatar--bot"><i class="bi bi-diagram-3-fill"></i></span>
       <div class="message__content">
         <div class="message__bubble">${paragraphs.map((p, i) => `<p${i === paragraphs.length - 1 ? ' class="mb-0"' : ''}>${esc(p)}</p>`).join('')}</div>
         ${options.length ? `<div class="message__options">${options.map((o) => `<button type="button" class="btn option-btn" data-prompt="${esc(o)}">${esc(o)}</button>`).join('')}</div>` : ''}
         <div class="message__meta">
-          <time class="message__time">${now()}</time>
+          <div>
+            <time class="message__time">${now()}</time>
+            <span class="message__source"><i class="bi bi-link-45deg"></i> Fuente: ${esc(source)}</span>
+          </div>
           <div class="message__actions">
             <button type="button" class="icon-btn icon-btn--sm" data-action="copy" aria-label="Copiar respuesta"><i class="bi bi-clipboard"></i></button>
             <button type="button" class="icon-btn icon-btn--sm" data-action="like" aria-label="Respuesta útil"><i class="bi bi-hand-thumbs-up"></i></button>
@@ -85,7 +114,21 @@
     return [['Gracias por tu consulta. Esta es una demostración visual, pero así se mostraría una respuesta de Nexus AI.', '¿Sobre cuál de estos temas deseas más información?'], ['Servicios tecnológicos', 'Consultoría empresarial', 'Atención personalizada']];
   }
 
-  function send(text) {
+  async function requestAssistant(text) {
+    const safeText = redactSensitiveData(text);
+    chatHistory.push({ role: 'user', content: safeText });
+    const response = await fetch('api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ messages: chatHistory }),
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || 'No fue posible conectar con OpenRouter.');
+    chatHistory.push({ role: 'assistant', content: data.reply });
+    return data;
+  }
+
+  async function send(text) {
     const file = fileInput.files[0];
     text = (text ?? input.value).trim();
     if (!text && !file) return;
@@ -98,16 +141,35 @@
     clearFile();
     conversation.insertAdjacentHTML('beforeend', typingHtml);
     scrollDown();
+    if (backend.configured) {
+      try {
+        const data = await requestAssistant(text);
+        $$('[data-typing]', conversation).forEach((n) => n.remove());
+        conversation.insertAdjacentHTML('beforeend', botHtml([data.reply], [], data.source || `OpenRouter · ${data.model}`));
+        scrollDown();
+        return;
+      } catch (error) {
+        chatHistory.pop();
+        $$('[data-typing]', conversation).forEach((n) => n.remove());
+        conversation.insertAdjacentHTML('beforeend', botHtml([
+          'No pude consultar el modelo en este momento.',
+          'Puedes intentarlo de nuevo o hablar con un asesor humano.',
+        ], ['Hablar con un asesor'], 'Error de conexión; no se generó una respuesta'));
+        scrollDown();
+        return;
+      }
+    }
     setTimeout(() => {
       $$('[data-typing]', conversation).forEach((n) => n.remove());
       const [paragraphs, options] = demoReply(text);
-      conversation.insertAdjacentHTML('beforeend', botHtml(paragraphs, options));
+      conversation.insertAdjacentHTML('beforeend', botHtml(paragraphs, options, 'Demostración local'));
       scrollDown();
     }, 1200);
   }
 
   function newChat() {
     conversation.innerHTML = '';
+    chatHistory = [];
     welcome.hidden = false;
     input.value = '';
     clearFile();
@@ -204,4 +266,5 @@
   });
 
   showView('chat');
+  detectBackend();
 })();

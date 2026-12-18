@@ -253,6 +253,7 @@ h1, h2, h3, .brand-name { font-family: "Sora", "Manrope", sans-serif; }
 .message--bot .message__bubble { background: var(--nx-white); border: 1px solid var(--nx-border); border-radius: 18px 18px 18px 4px; box-shadow: var(--nx-shadow); }
 
 .message__time { margin-top: .35rem; font-size: .72rem; color: var(--nx-muted); }
+.message__source { display: inline-block; margin-left: .5rem; font-size: .7rem; color: var(--nx-muted); }
 .message__meta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .message__actions { display: flex; gap: .15rem; margin-top: .2rem; }
 
