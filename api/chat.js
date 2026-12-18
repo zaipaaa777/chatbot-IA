@@ -28,7 +28,7 @@ function cleanMessages(messages) {
     .slice(-12);
 }
 
-export default async function handler(req, res) {
+module.exports = async function handler(req, res) {
   const model = process.env.OPENROUTER_MODEL || DEFAULT_MODEL;
 
   if (req.method === 'GET') {
